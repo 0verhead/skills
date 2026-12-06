@@ -57,4 +57,4 @@ When the reviews of different tickets keep flagging the same module, the open qu
 
 7. The run is finished when every ticket is resolved the way the issue tracker closes work and every ticket session's worktree is cleaned up.
 
-After a compaction, work from the summary, the run notes and the issue tracker. Keep a **context pointer** to this session's transcript for what is in none of them, such as the user's words on a decision.
+In the face of ambiguity, refuse the temptation to guess. After a compaction, read this skill again, then work from the summary, the run notes and the issue tracker. Keep **context pointers** to the skill and to this session's transcript: whatever is unclear or looks open may be answered there, so look before you ask or decide.
