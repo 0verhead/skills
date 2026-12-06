@@ -3,6 +3,7 @@
 //   board put <id> --kind merge|decide|plan|design|verify|access|fyi
 //                  [--title --detail --recommendation --blocks --ticket URL --pr URL --thread ID]
 //   board settle <id> [--answer "…"]     (a later put opens it again)
+//   board say <id> "…"                   (a message on the card: what changed and why)
 //   board drop <id>
 //   board register [--title "…"]         (gives this session its tab; the title defaults to the thread's)
 //   board unregister                     (removes the tab and keeps its cards; register or put brings it back)
@@ -17,7 +18,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const usage =
-  "usage: board put <id> --kind merge|decide|plan|design|verify|access|fyi [--title --detail --recommendation --blocks --ticket --pr --thread --board] | board settle <id> [--answer] | board drop <id> | board register [--title] | board unregister | board list | board serve";
+  "usage: board put <id> --kind merge|decide|plan|design|verify|access|fyi [--title --detail --recommendation --blocks --ticket --pr --thread --board] | board settle <id> [--answer] | board say <id> '…' | board drop <id> | board register [--title] | board unregister | board list | board serve";
 const options = ["kind", "title", "detail", "recommendation", "blocks", "ticket", "pr", "thread", "board", "answer"];
 let args;
 try {
@@ -26,20 +27,20 @@ try {
   console.error(`${err.message}\n${usage}`);
   process.exit(2);
 }
-const [verb, id] = args.positionals;
+const [verb, id, text] = args.positionals;
 const folder = dirname(fileURLToPath(import.meta.url));
 if (!existsSync(join(folder, "node_modules"))) {
   console.error(`failed: the board is not installed; run \`npm ci\` in ${folder}`);
   process.exit(1);
 }
 if (verb === "serve") await import("./server.js");
-else if (!["put", "settle", "drop", "register", "unregister", "list"].includes(verb) || (!id && ["put", "settle", "drop"].includes(verb))) {
+else if (!["put", "settle", "say", "drop", "register", "unregister", "list"].includes(verb) || (!id && ["put", "settle", "say", "drop"].includes(verb)) || (verb === "say" && !text)) {
   console.error(usage);
   process.exit(2);
 } else {
   const here = process.env.T3CODE_THREAD_ID;
   const { board = here, answer, ...fields } = args.values;
-  const body = { verb, id, board, defaultThread: here, ...(verb === "put" && fields), ...(verb === "register" && fields.title && { title: fields.title }), ...(verb === "settle" && answer && { answer }) };
+  const body = { verb, id, board, defaultThread: here, ...(verb === "put" && fields), ...(verb === "register" && fields.title && { title: fields.title }), ...(verb === "settle" && answer && { answer }), ...(verb === "say" && { text }) };
   const send = () => fetch(`${process.env.BOARD_URL ?? "http://127.0.0.1:8792"}/api/command`, {
     method: "POST",
     headers: { "content-type": "application/json" },

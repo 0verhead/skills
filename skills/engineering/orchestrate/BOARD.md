@@ -7,6 +7,7 @@ You write the board with one command, which prints one line. Below, `board` stan
 ```
 board register [--title "…"]
 board put <id> --kind <kind> --title "…" [--detail "…"] [--recommendation "…"] [--blocks "…"] [--ticket URL] [--pr URL] [--thread ID]
+board say <id> "…"
 board settle <id> [--answer "the user's words"]
 board drop <id>
 board list
@@ -17,6 +18,7 @@ It needs Node, and `npm ci` in `board/` once after the skill is installed. The f
 
 - `register` when the run starts, and give the user the address it prints. `unregister` when the run is finished: the run's tab leaves the board and its cards are kept.
 - `put` writes one card. The id is the ticket number and a short name, such as `271-popup-state`, or `run-<name>` when no ticket fits. A later `put` with the same id updates the card, and opens it again if it was settled.
+- A card always shows where its question stands. When new facts change it, `put` the new text and `say` in a line or two what changed and why: the user sees the message on the card.
 - A card keeps its kind. When the user wants a `decide` card planned, the card stays, and you settle it with what the planning session decided.
 - `kind` says what the card asks of the user:
   - `fyi`: nothing. You answered without them and they can overrule it, or it is something they should know;

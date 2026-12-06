@@ -73,7 +73,7 @@ const render = (text, user) => {
 };
 
 // ---- one item file <-> one item ----
-const MARK = /<!-- board-(message|reply) (\{.*?\}) -->\n/g;
+const MARK = /<!-- board-(message|reply|note) (\{.*?\}) -->\n/g;
 const CONVO = "\n## Conversation\n";
 const stamp = (t) => t.slice(0, 16).replace("T", " ");
 
@@ -91,6 +91,7 @@ function parse(path) {
     const meta = JSON.parse(parts[i + 1]);
     const text = parts[i + 2].replace(/^\*\*[^*]+\*\*[^\n]*\n\n?/, "").trim();
     if (parts[i] === "message") it.messages.push({ ...meta, text });
+    else if (parts[i] === "note") it.messages.push({ ...meta, text, note: true });
     else Object.assign(it.messages.find((m) => m.id === meta.for) ?? {}, { reply: text, repliedAt: meta.at });
   }
   return it;
@@ -101,7 +102,8 @@ function format(it) {
   for (const f of FIELDS) if (it[f]) data[f] = it[f];
   let body = it.detail ? `${it.detail}\n` : "";
   if (it.messages.length) body += CONVO;
-  for (const { text, reply, repliedAt, ...meta } of it.messages) {
+  for (const { text, reply, repliedAt, note, ...meta } of it.messages) {
+    if (note) { body += `\n<!-- board-note ${JSON.stringify(meta)} -->\n**Orchestrator** · ${stamp(meta.at)}\n\n${text}\n`; continue; }
     body += `\n<!-- board-message ${JSON.stringify(meta)} -->\n**You** · ${stamp(meta.at)}\n\n${text}\n`;
     if (reply != null) body += `\n<!-- board-reply ${JSON.stringify({ for: meta.id, at: repliedAt })} -->\n**Reply** · ${stamp(repliedAt ?? meta.at)}\n\n${reply}\n`;
   }
@@ -192,7 +194,7 @@ const view = async (b) => ({
     threadLink: it.thread && t3.link(it.thread),
     messages: await Promise.all(it.messages.map(async (m) => ({
       ...m,
-      html: await render(m.text, true),
+      html: await render(m.text, !m.note),
       replyHtml: m.reply == null ? undefined : await render(m.reply, false),
     }))),
   }))),
@@ -247,7 +249,7 @@ app.post("/api/command", async (c) => {
   const { verb, board: ref, id: rawId, defaultThread, answer, ...fields } = await c.req.json();
   const id = String(rawId ?? "");
   const fail = (why, code = 400) => c.text(`failed: ${why}\n`, code);
-  if (!["put", "settle", "drop", "register", "unregister", "list"].includes(verb)) return fail("unknown command");
+  if (!["put", "settle", "say", "drop", "register", "unregister", "list"].includes(verb)) return fail("unknown command");
   // After a compaction: one line per open card, with the owner's last words on it.
   if (verb === "list") {
     const b = boards.get(ref) ?? [...boards.values()].find((x) => x.thread === ref);
@@ -255,7 +257,7 @@ app.post("/api/command", async (c) => {
     return c.text(open.length ? open.map((it) => [
       `${it.id} · ${it.kind} · ${it.title ?? ""}`,
       it.blocks && `blocks: ${it.blocks}`,
-      it.messages.length && `owner wrote: "${line(it.messages.at(-1).text).slice(0, 120)}"`,
+      it.messages.some((m) => !m.note) && `owner wrote: "${line(it.messages.findLast((m) => !m.note).text).slice(0, 120)}"`,
     ].filter(Boolean).join(" · ")).join("\n") + "\n" : "no open cards\n");
   }
   const found = await boardFor(ref);
@@ -274,6 +276,13 @@ app.post("/api/command", async (c) => {
   if (verb === "drop") {
     await edit(b.id, id, () => null);
     return c.text(`dropped ${id}\n`);
+  }
+  // The orchestrator's own message on the card: what changed and why. The card's fields stay as they are.
+  if (verb === "say") {
+    if (typeof fields.text !== "string" || !fields.text.trim()) return fail("nothing to say");
+    const [text, note] = cut(line(fields.text), 400, "message");
+    await edit(b.id, id, (it) => Object.assign(it, { updated: now(), messages: [...it.messages, { id: randomUUID(), at: now(), note: true, text }] }));
+    return c.text(`ok ${id}${note ? ` (${note})` : ""}\n`);
   }
   const kind = fields.kind?.trim().toLowerCase();
   if (kind && !KINDS.includes(kind)) return fail(`unknown kind "${fields.kind}", use one of ${KINDS.join(", ")}`);

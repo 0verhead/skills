@@ -192,12 +192,14 @@ const say = (it, text) => post(`/api/boards/${encodeURIComponent(it.board)}/item
 
 // The card's status, as T3 Code's thread row shows it. Done stays until the card was open after the reply.
 const keyOf = (it) => `${it.board}/${it.id}`;
-const lastReply = (it) => it.messages.at(-1)?.repliedAt ?? "";
-const unseen = (it) => lastReply(it) > (local.get("board.seen." + keyOf(it)) ?? "");
+// What the card last heard from its thread: a reply to the user, or a message the orchestrator posted.
+const lastNews = (it) => { const m = it.messages.at(-1); return (m?.note ? m.at : m?.repliedAt) ?? ""; };
+const unseen = (it) => lastNews(it) > (local.get("board.seen." + keyOf(it)) ?? "");
 function status(it) {
-  const m = it.messages.at(-1);
+  const last = it.messages.at(-1), m = it.messages.findLast((x) => !x.note);
   if (m?.status === "sending" || m?.status === "waiting") return working(m.at);
   if (m?.status === "failed") return el("span", { class: "status failed", title: m.error }, icon("failed"), "Failed");
+  if (last?.note && unseen(it)) return el("span", { class: "status done" }, icon("done"), "Updated");
   if (m?.status === "replied" && unseen(it)) return el("span", { class: "status done" }, icon("done"), "Done");
   const since = it.status === "settled" ? it.updated : it.opened;
   return since && el("span", { class: "status age", title: new Date(since).toLocaleString() }, age(since));
@@ -205,7 +207,7 @@ function status(it) {
 
 function card(it) {
   const key = keyOf(it), open = expanded === key, settled = it.status === "settled";
-  if (open && unseen(it)) local.set("board.seen." + key, lastReply(it));
+  if (open && unseen(it)) local.set("board.seen." + key, lastNews(it));
   const head = el("div", {
       class: "head", role: "button", tabindex: "0", "aria-expanded": String(open),
       onclick: (e) => e.target.closest("a, button") || toggle(key),
@@ -224,7 +226,7 @@ function card(it) {
 
 function body(it, settled) {
   const facts = [["Recommendation", it.recommendation], ["Blocks", it.blocks], ["Answer", settled && it.answer]].filter(([, v]) => v);
-  const convo = it.messages.flatMap((m) => [
+  const convo = it.messages.flatMap((m) => m.note ? [el("div", { class: "theirs" }, el("div", { class: "reply md", html: m.html }), el("div", { class: "meta" }, timeEl(m.at)))] : [
     el("div", { class: "mine" }, el("div", { class: "bubble md", html: m.html }),
       el("div", { class: m.status === "failed" ? "meta failed" : "meta" }, m.status === "failed" && el("span", {}, `Not delivered · ${m.error ?? ""}`), timeEl(m.at))),
     (m.status === "sending" || m.status === "waiting") && el("div", { class: "theirs" }, working(m.at)),
