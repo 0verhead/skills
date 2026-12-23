@@ -20,7 +20,6 @@ This repository keeps the structure and installation conventions of [Matt Pocock
 - [`to-tickets`](./skills/engineering/to-tickets/SKILL.md) — break a plan or specification into tracer-bullet tickets.
 - [`implement`](./skills/engineering/implement/SKILL.md) — build one ticket or a small specification test-first, review it, and commit.
 - [`implement-spec`](./skills/engineering/implement-spec/SKILL.md) — build a whole ticketed specification on an integration branch through parallel subagents.
-- [`orchestrate`](./skills/engineering/orchestrate/SKILL.md) — run a ticketed specification as one linked `implement` session and pull request per ticket, with open questions brought back to the orchestrator and the user.
 - [`code-review`](./skills/engineering/code-review/SKILL.md) — review a diff against repository standards and its originating specification.
 
 ### Supporting skills
@@ -36,6 +35,7 @@ This repository keeps the structure and installation conventions of [Matt Pocock
 
 - [`find-code-reductions`](./skills/experimental/find-code-reductions/SKILL.md) — find code, interfaces, dependencies, ceremony, and tests the repository can stop owning.
 - [`atomic-review`](./skills/experimental/atomic-review/SKILL.md) — verify large change sets through isolated reviewers and lead adjudication.
+- [`orchestrate`](./skills/experimental/orchestrate/SKILL.md) — run a ticketed specification as one linked `implement` session and pull request per ticket, with open questions brought back to the orchestrator and the user.
 - [`to-qna-log`](./skills/experimental/to-qna-log/SKILL.md) — post a grilling session's questions, answers and reasons as a comment on its issue.
 
 Upstream uses the spelling `domain-modeling`.
@@ -53,7 +53,7 @@ flowchart TD
     docs --> spec["/to-spec"]
     spec -->|small| implement["/implement"]
     spec -->|large| tickets["/to-tickets"]
-    tickets --> build["/implement<br/>/implement-spec<br/>/orchestrate"]
+    tickets --> build["/implement<br/>/implement-spec<br/>/orchestrate (experimental)"]
 
     requirements -.-> uiEarly["/design-ui"]
     uiEarly -.-> docs
