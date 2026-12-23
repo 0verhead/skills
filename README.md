@@ -40,6 +40,34 @@ This repository keeps the structure and installation conventions of [Matt Pocock
 
 Upstream uses the spelling `domain-modeling`.
 
+## Workflow
+
+An engineer can start at `grill-with-docs`. A product manager starts at `grill-domain` and hands the requirements over. Dotted steps are optional.
+
+```mermaid
+flowchart TD
+    pm([Product manager]) --> domain["/grill-domain"]
+    domain --> requirements["/to-requirements"]
+    requirements --> docs["/grill-with-docs"]
+    engineer([Engineer]) --> docs
+    docs --> spec["/to-spec"]
+    spec -->|small| implement["/implement"]
+    spec -->|large| tickets["/to-tickets"]
+    tickets --> build["/implement<br/>/implement-spec<br/>/orchestrate"]
+
+    requirements -.-> uiEarly["/design-ui"]
+    uiEarly -.-> docs
+    docs -.-> prototype["/prototype"]
+    prototype -.-> docs
+    spec -.-> uiLate["/design-ui"]
+    uiLate -.-> implement
+    uiLate -.-> tickets
+```
+
+- `design-ui` usually follows `to-requirements` or `to-spec`, when it is settled what the UI has to do. It can also run earlier, when the design is how you find that out.
+- `prototype` comes before `to-spec`, because it answers a question the specification depends on.
+- `to-qna-log` can follow any grilling session, when someone wants the reasoning on the issue.
+
 ## Installation
 
 Do not combine installation methods in the same environment, or the skills may be discovered more than once.
