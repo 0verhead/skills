@@ -46,7 +46,7 @@ An engineer can start at `grill-with-docs`. A product manager starts at `grill-d
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/workflow-dark.svg">
-  <img src="./docs/workflow-light.svg" alt="A product manager goes from grill-domain to to-requirements, grill-with-docs and to-spec. An engineer starts at grill-with-docs. design-ui and prototype are optional steps.">
+  <img src="./docs/workflow-light.svg" alt="A product manager goes from grill-domain to to-requirements, grill-with-docs, to-spec and, if the work is large, to-tickets. An engineer starts at grill-with-docs. design-ui and prototype are optional steps.">
 </picture>
 
 - `design-ui` usually follows `to-requirements` or `to-spec`, when it is settled what the UI has to do. It can also run earlier, when the design is how you find that out.
