@@ -46,9 +46,10 @@ An engineer can start at `grill-with-docs`. A product manager starts at `grill-d
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/workflow-dark.svg">
-  <img src="./docs/workflow-light.svg" alt="A product manager goes from grill-domain to to-requirements, grill-with-docs, to-spec and, if the work is large, to-tickets. An engineer starts at grill-with-docs. design-ui and prototype are optional steps.">
+  <img src="./docs/workflow-light.svg" alt="A product manager goes from grill-domain to to-requirements, grill-with-docs, to-spec and, if the work is large, to-tickets. An engineer starts at grill-with-docs. The two can go back and forth while grilling. design-ui and prototype are optional steps.">
 </picture>
 
+- Back and forth is always possible, most of all while grilling. The owner, the product manager and the engineer can join or be asked in either session, and a requirement that has to change goes back to its domain expert.
 - `design-ui` usually follows `to-requirements` or `to-spec`, when it is settled what the UI has to do. It can also run earlier, when the design is how you find that out.
 - `prototype` comes before `to-spec`, because it answers a question the specification depends on.
 - `to-qna-log` can follow any grilling session, when someone wants the reasoning on the issue.
