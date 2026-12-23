@@ -42,27 +42,12 @@ Upstream uses the spelling `domain-modeling`.
 
 ## Workflow
 
-An engineer can start at `grill-with-docs`. A product manager starts at `grill-domain` and hands the requirements over. Dotted steps are optional.
+An engineer can start at `grill-with-docs`. A product manager starts at `grill-domain` and hands the requirements over.
 
-```mermaid
-flowchart TD
-    pm([Product manager]) --> domain["/grill-domain"]
-    domain --> requirements["/to-requirements"]
-    requirements --> docs["/grill-with-docs"]
-    engineer([Engineer]) --> docs
-    docs --> spec["/to-spec"]
-    spec -->|small| implement["/implement"]
-    spec -->|large| tickets["/to-tickets"]
-    tickets --> build["/implement<br/>/implement-spec<br/>/orchestrate (experimental)"]
-
-    requirements -.-> uiEarly["/design-ui"]
-    uiEarly -.-> docs
-    docs -.-> prototype["/prototype"]
-    prototype -.-> docs
-    spec -.-> uiLate["/design-ui"]
-    uiLate -.-> implement
-    uiLate -.-> tickets
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/workflow-dark.svg">
+  <img src="./docs/workflow-light.svg" alt="A product manager goes from grill-domain to to-requirements, grill-with-docs and to-spec. An engineer starts at grill-with-docs. design-ui and prototype are optional steps.">
+</picture>
 
 - `design-ui` usually follows `to-requirements` or `to-spec`, when it is settled what the UI has to do. It can also run earlier, when the design is how you find that out.
 - `prototype` comes before `to-spec`, because it answers a question the specification depends on.
