@@ -9,4 +9,4 @@ This repository contains modified portions of Matt Pocock's `skills` repository:
 
 The upstream work is Copyright (c) 2026 Matt Pocock and is distributed under the MIT License included in [LICENSE](./LICENSE).
 
-Downstream changes curate the available skill set, rename the project setup skill (and its references), and extend `code-review` and `codebase-design` while preserving the upstream skill layout and installation conventions.
+Downstream changes curate the available skill set, rename the project setup skill (and its references), extend `code-review` and `codebase-design`, and add `to-requirements`, adapted from `to-spec`, while preserving the upstream skill layout and installation conventions.

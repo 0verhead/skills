@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill Domain"
+  short_description: "Grill a feature with its domain expert"
+policy:
+  allow_implicit_invocation: false
