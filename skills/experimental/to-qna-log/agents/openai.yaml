@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Q&A Log"
+  short_description: "Turn a grilling session into a Q&A log"
+policy:
+  allow_implicit_invocation: false

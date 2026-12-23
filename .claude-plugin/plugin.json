@@ -37,6 +37,7 @@
     "./skills/engineering/code-review",
     "./skills/experimental/find-code-reductions",
     "./skills/experimental/atomic-review",
+    "./skills/experimental/to-qna-log",
     "./skills/productivity/grill-me",
     "./skills/productivity/grilling"
   ]

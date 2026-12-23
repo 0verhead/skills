@@ -35,6 +35,7 @@ This repository keeps the structure and installation conventions of [Matt Pocock
 
 - [`find-code-reductions`](./skills/experimental/find-code-reductions/SKILL.md) — find code, interfaces, dependencies, ceremony, and tests the repository can stop owning.
 - [`atomic-review`](./skills/experimental/atomic-review/SKILL.md) — verify large change sets through isolated reviewers and lead adjudication.
+- [`to-qna-log`](./skills/experimental/to-qna-log/SKILL.md) — post a grilling session's questions, answers and reasons as a comment on its issue.
 
 Upstream uses the spelling `domain-modeling`.
 
