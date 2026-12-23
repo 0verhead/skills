@@ -10,6 +10,8 @@ This repository keeps the structure and installation conventions of [Matt Pocock
 
 - [`grill-me`](./skills/productivity/grill-me/SKILL.md) — interview the user until a plan or decision is clear.
 - [`grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) — grill while maintaining domain language and decisions.
+- [`grill-domain`](./skills/engineering/grill-domain/SKILL.md) — grill a product manager or another domain expert about a feature, without the engineering questions.
+- [`to-requirements`](./skills/engineering/to-requirements/SKILL.md) — turn that conversation into requirements an engineer can take into `grill-with-docs`.
 - [`wayfinder`](./skills/engineering/wayfinder/SKILL.md) — map work that is too large for one agent session.
 - [`improve-codebase-architecture`](./skills/engineering/improve-codebase-architecture/SKILL.md) — find and work through codebase deepening opportunities.
 - [`tdd`](./skills/engineering/tdd/SKILL.md) — build in red-green-refactor slices.

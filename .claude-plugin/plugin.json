@@ -19,10 +19,12 @@
   ],
   "skills": [
     "./skills/engineering/grill-with-docs",
+    "./skills/engineering/grill-domain",
     "./skills/engineering/wayfinder",
     "./skills/engineering/improve-codebase-architecture",
     "./skills/engineering/setup-project-skills",
     "./skills/engineering/tdd",
+    "./skills/engineering/to-requirements",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
     "./skills/engineering/implement",
